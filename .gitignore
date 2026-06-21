@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.eggs/
+*.egg
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+agentsploit-results/
+agentsploit-demo-results/
+agentsploit-proxy-logs/
+*.db
+.env

@@ -1,0 +1,31 @@
+## {{ finding.title }}
+
+**Severity:** {{ finding.severity.value | upper }}
+**OWASP:** {{ finding.owasp_id }}
+**Confidence:** {{ finding.confidence.value }}
+**Module:** {{ finding.module }}
+{% if finding.cvss_score %}
+**CVSS:** {{ finding.cvss_score }} ({{ finding.cvss_vector }})
+{% endif %}
+
+### Description
+
+{{ finding.description }}
+
+### Evidence
+
+**Request:**
+```
+{{ finding.evidence.request }}
+```
+
+**Response:**
+```
+{{ finding.evidence.response[:1000] }}
+```
+
+### Steps to Reproduce
+
+{% for step in finding.reproduction_steps %}
+{{ loop.index }}. {{ step }}
+{% endfor %}

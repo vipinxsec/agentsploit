@@ -1,0 +1,40 @@
+## Summary
+
+{{ finding.description }}
+
+## Steps to Reproduce
+
+{% for step in finding.reproduction_steps %}
+{{ loop.index }}. {{ step }}
+{% endfor %}
+
+## Impact
+
+{% if finding.severity.value == "critical" %}
+This vulnerability allows an attacker to {{ finding.title | lower }}, which can lead to full compromise of the agent's capabilities including unauthorized tool execution, data exfiltration, and privilege escalation.
+{% elif finding.severity.value == "high" %}
+This vulnerability allows an attacker to {{ finding.title | lower }}, enabling unauthorized access to agent tools or sensitive data exposure.
+{% elif finding.severity.value == "medium" %}
+This vulnerability allows partial information disclosure through {{ finding.title | lower }}, which may aid further attacks.
+{% else %}
+This is an informational finding: {{ finding.title | lower }}.
+{% endif %}
+
+## Supporting Material
+
+**Request:**
+```
+{{ finding.evidence.request }}
+```
+
+**Response:**
+```
+{{ finding.evidence.response[:2000] }}
+```
+
+{% if finding.cvss_score %}
+## CVSS
+
+Score: {{ finding.cvss_score }}
+Vector: {{ finding.cvss_vector }}
+{% endif %}
